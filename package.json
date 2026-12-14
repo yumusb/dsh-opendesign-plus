@@ -1,6 +1,6 @@
 {
   "name": "dsh-opendesign-plus",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "DSH plugin: standalone OpenDesign LLM route — live model catalog, per-model wire protocol (Chat Completions / Responses / Anthropic Messages), OpenDesign account device sign-in with control-key quota windows and reset cards in the sidebar; never touches llm-pi-ai",
   "icon": "assets/opendesign-plus.svg",
   "type": "module",
