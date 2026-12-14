@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
-	cardToSpend,
 	clearPendingReset,
 	fetchResetCards,
 	normalizeCard,
@@ -36,6 +35,7 @@ test("fetchResetCards lists available cards sorted by expiry; the earliest is th
 			assert.match(url, /\/api\/v1\/reset-cards\?limit=100&tab=available$/);
 			assert.equal(init.headers.authorization, "Bearer vela_ctrl_x");
 			return json({ items: [
+				{ id: "nodate", state: "available", expiresAt: null },
 				{ id: "later", state: "available", expiresAt: "2027-01-10T00:00:00Z" },
 				{ id: "sooner", state: "available", expiresAt: "2026-12-20T00:00:00Z" },
 				{ id: "used", state: "used", expiresAt: "2026-12-18T00:00:00Z" }
@@ -43,11 +43,10 @@ test("fetchResetCards lists available cards sorted by expiry; the earliest is th
 		}
 	});
 	assert.equal(res.ok, true);
-	assert.equal(res.count, 2);
-	assert.deepEqual(res.cards.map((card) => card.id), ["sooner", "later"]);
-	assert.equal(res.firstExpiring.id, "sooner");
+	assert.equal(res.count, 3);
 	// a card whose expiry cannot be read goes last, never first
-	assert.equal(cardToSpend([{ id: "nodate", expiresAt: null }, { id: "dated", expiresAt: 10 }]).id, "dated");
+	assert.deepEqual(res.cards.map((card) => card.id), ["sooner", "later", "nodate"]);
+	assert.equal(res.firstExpiring.id, "sooner");
 });
 
 test("a failed reset-card read is an error, not an empty account", async () => {

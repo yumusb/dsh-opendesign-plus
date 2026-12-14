@@ -126,18 +126,10 @@ function mount(reactImpl) {
 
 const SAMPLE_USAGE = {
 	ok: true,
-	source: "vela",
-	local: {
-		ok: true,
-		calls: 3,
-		tokens: { input: 1500, output: 300, cacheRead: 0, cacheWrite: 0, total: 1800 },
-		models: [],
-		path: "/tmp/usage.jsonl",
-		error: null
-	},
+	source: "account",
 	quota: {
 		ok: true,
-		source: "vela",
+		source: "account",
 		windows: [
 			{ id: "604800", label: "7 天", used: 15000, limit: 150000, remaining: 135000, percent: 90, resetAt: null, durationSeconds: 604800 },
 			{ id: "18000", label: "5 小时", used: 20000, limit: 50000, remaining: 30000, percent: 60, resetAt: Date.now() + 3600000, durationSeconds: 18000 }
@@ -160,7 +152,7 @@ test("the client registers the card slots and the bottom-left sidebar widget", (
 	// The dictionaries are complete in both languages.
 	const { zh, en } = dictionaries["dsh-opendesign-plus"];
 	assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort());
-	for (const key of ["sw.title", "sw.refresh", "sw.calls", "sw.tokens", "sw.none"]) {
+	for (const key of ["sw.title", "sw.refresh", "sw.loading", "sw.remaining", "sw.resetLabel"]) {
 		assert.equal(typeof zh[key], "string", `zh is missing ${key}`);
 		assert.equal(typeof en[key], "string", `en is missing ${key}`);
 	}
@@ -202,8 +194,8 @@ test("wide mode shows one row per quota window", () => {
 });
 
 test("no quota data shows no ledger noise", () => {
-	const localOnly = { ok: true, source: "account", local: SAMPLE_USAGE.local, quota: null };
-	const react = makeReact({ 0: localOnly });
+	const noQuota = { ok: true, source: "account", quota: null };
+	const react = makeReact({ 0: noQuota });
 	const { registrations, dictionaries } = mount(react);
 	const SidebarUsage = registrations.find((entry) => entry.options.name === "sidebar.footer.action").component;
 	const tree = react.render(SidebarUsage, { wide: true, t: translator(dictionaries) });
@@ -216,7 +208,6 @@ test("a failed quota read is surfaced without a ledger line", () => {
 	const failedQuota = {
 		ok: true,
 		source: "account",
-		local: SAMPLE_USAGE.local,
 		quota: { ok: false, source: "account", windows: [], error: "OpenDesign refused the account sign-in — sign in again" }
 	};
 	const react = makeReact({ 0: failedQuota });
@@ -238,7 +229,7 @@ test("the collapsed rail renders a single badge: worst remaining percent, or OD"
 	assert.equal(textOf(tree), "60%");
 	assert.match(String(tree.props.title), /5 小时/);
 	// no quota: a neutral placeholder, not token counts or "0%"
-	react = makeReact({ 0: { ok: true, source: "account", local: SAMPLE_USAGE.local, quota: null } });
+	react = makeReact({ 0: { ok: true, source: "account", quota: null } });
 	mounted = mount(react);
 	SidebarUsage = mounted.registrations.find((entry) => entry.options.name === "sidebar.footer.action").component;
 	tree = react.render(SidebarUsage, { wide: false, t: translator(mounted.dictionaries) });
