@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenDesign Plus",
+    "description": "将 OpenDesign（Go 订阅）作为独立 LLM 提供商使用：实时读取网关模型目录，按每个模型自己的接口协议（Chat Completions / Responses / Anthropic Messages）调用，不改动 llm-pi-ai。"
+  }
+}
