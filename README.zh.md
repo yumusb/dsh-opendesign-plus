@@ -1,5 +1,8 @@
 # dsh-opendesign-plus
 
+> [!NOTE]
+> **已迁移至 [`yumusb/dsh-plugins`](https://github.com/yumusb/dsh-plugins/tree/main/packages/opendesign-plus)** —— 后续开发与版本发布均在 Monorepo 的 `packages/opendesign-plus` 目录进行，npm 包名（`dsh-opendesign-plus`）保持不变。
+
 [English](README.md) | 中文 · [![npm](https://img.shields.io/npm/v/dsh-opendesign-plus)](https://www.npmjs.com/package/dsh-opendesign-plus)
 
 将 OpenDesign（Go 订阅）接入 DSH 作为独立 LLM 提供商：支持账号一键登录、实时读取网关模型目录、按模型选择调用协议，并在侧边栏查看额度和使用重置卡。

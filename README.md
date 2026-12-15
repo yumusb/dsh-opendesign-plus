@@ -1,5 +1,8 @@
 # dsh-opendesign-plus
 
+> [!NOTE]
+> **Moved to [`yumusb/dsh-plugins`](https://github.com/yumusb/dsh-plugins/tree/main/packages/opendesign-plus)** — active development and releases now happen in the monorepo (`packages/opendesign-plus`). The npm package name (`dsh-opendesign-plus`) is unchanged.
+
 English | [中文](README.zh.md) · [![npm](https://img.shields.io/npm/v/dsh-opendesign-plus)](https://www.npmjs.com/package/dsh-opendesign-plus)
 
 A standalone OpenDesign (Go subscription) LLM provider for DSH with one-click browser sign-in, a live gateway model catalog, per-model wire protocols, and sidebar quota & reset-card tracking.
